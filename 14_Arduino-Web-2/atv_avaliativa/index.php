@@ -14,44 +14,52 @@
   <p>Nível da água (%): <strong id="nivel_agua">Carregando... </strong> </p> -->
 
   <div class="container">
-    <h1>Monitoramento do nível da água</h1>
-    <label id="painel"></label>
+    <h1>Monitoramento do Nível da Água</h1>
+    <p class="subtitulo">Leitura mais recente gravada no Firebase e histórico anterior</p>
 
-
-    <!-- Dashboard com os 3 cards dos sensores -->
     <div class="dashboard">
-
       <div class="card">
-        <h3>Distância (cm)</h3>
+        <h3>Distância percorrida (cm)</h3>
         <div class="valor" id="card-dist">-- cm</div>
       </div>
 
       <div class="card">
         <h3>Nível da água (%)</h3>
-        <div class="valor" id="card-agua">-- %</div>
+        <div class="valor" id="card-agua">--%</div>
+      </div>
+
+      <div class="card">
+        <h3>Estado do nível</h3>
+        <span class="badge" id="card-status">Aguardando leitura</span>
+      </div>
+
+      <div class="card">
+        <h3>Ação necessária</h3>
+        <div class="acao-destaque" id="card-acao">Aguardando leitura...</div>
       </div>
     </div>
 
     <div id="historico" class="tabela-container">
-      <h2>Histórico de Leituras</h2>
-
+      <h2>Histórico de Leituras Anteriores</h2>
       <table>
         <thead>
           <tr>
-            <th>Distância percorrida pelo som (cm)</th>
+            <th>Distância (cm)</th>
             <th>Nível da água (%)</th>
+            <th>Estado do nível</th>
+            <th>Ação necessária</th>
           </tr>
         </thead>
-
         <tbody id="tabela-leituras">
-          <!-- As leituras do banco serão carregadas aqui dinamicamente -->
+          <tr>
+            <td colspan="4" class="vazio">Carregando leituras...</td>
+          </tr>
         </tbody>
       </table>
     </div>
-
   </div>
+
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>
-
-<script type="module" src="script.js"></script>
